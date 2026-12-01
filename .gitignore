@@ -1,0 +1,39 @@
+# Build System:
+# -------------
+build
+
+# Log Files
+*.log
+
+# Archivos de IDEs - LSPs
+# -----------------------
+.direnv
+.idea
+.ccls-cache
+.cache
+.vscode
+compile_commands.json
+
+# General C Ignores:
+# ------------------
+# Prerequisites
+*.d
+
+# Object files
+*.o
+
+# Precompiled Headers
+*.gch
+*.pch
+
+# Libraries
+*.lib
+*.a
+*.la
+*.lo
+
+# Executables
+*.exe
+*.out
+*.app
+*.elf

@@ -1,0 +1,7 @@
+Documentation:
+  CommentFormat: Doxygen
+Diagnostics:
+  ClangTidy:
+    Remove:
+      - cppcoreguidelines-avoid-non-const-global-variables
+      - readability-else-after-return
