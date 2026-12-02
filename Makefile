@@ -8,7 +8,8 @@ CC   := gcc
 GDB  := gdb
 SIZE := size
 
-CFLAGS += -Wall -Wextra -std=c11 -O2
+CFLAGS += -O2 -std=gnu99 -g -Wall -Wextra -Wformat=2 -Wno-format-zero-length -Wformat-signedness
+CFLAGS += -fsanitize=address,undefined
 
 # Every dayXX.c in the repo root becomes a build/dayXX executable.
 DAYS := $(patsubst %.c,%,$(wildcard day*.c))
@@ -18,7 +19,7 @@ BINS := $(addprefix $(BUILD_PATH)/,$(DAYS))
 
 all: $(BINS) ## Build every day.
 
-$(BUILD_PATH)/%: %.c ## Build a single day solution, e.g. `make build/dayXX`.
+$(BUILD_PATH)/%: %.c aoc.h ## Build a single day solution, e.g. `make build/dayXX`.
 	@mkdir -p $(@D)
 	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ $< $(LDLIBS)
 

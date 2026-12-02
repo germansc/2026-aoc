@@ -1,7 +1,6 @@
 ---
 BasedOnStyle: LLVM
 Language: Cpp
-Standard: Cpp11
 
 IndentWidth: 4
 TabWidth: 4
@@ -27,11 +26,23 @@ AllowShortIfStatementsOnASingleLine: false
 AllowShortLoopsOnASingleLine: false
 AllowShortFunctionsOnASingleLine: Empty
 AllowShortLambdasOnASingleLine: Empty
+AllowShortEnumsOnASingleLine: false
 IndentCaseLabels: false
 IndentGotoLabels: false
 
+# Don't pack as many call arguments per line as will fit; one per line.
+BinPackArguments: false
+BinPackParameters: false
+
 AlignEscapedNewlines: Left
+AlignConsecutiveMacros: Consecutive
 PointerAlignment: Right
 SpaceBeforeParens: ControlStatementsExceptForEachMacros
 KeepEmptyLinesAtTheStartOfBlocks: false
+
+MaxEmptyLinesToKeep: 2
+SeparateDefinitionBlocks: Leave
+
+SortIncludes: CaseInsensitive
+IncludeBlocks: Regroup
 ...

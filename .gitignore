@@ -5,6 +5,9 @@ build
 # Log Files
 *.log
 
+# input files, as per AoC guidelines
+*.input
+
 # Archivos de IDEs - LSPs
 # -----------------------
 .direnv
