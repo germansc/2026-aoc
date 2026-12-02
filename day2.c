@@ -90,6 +90,8 @@ int main(void)
             current = next;
         }
 
+        DEBUG_LOG("%zd chars: %.10s%s", len, line, len > 10 ? "..." : "");
+
         printf("Part 1: %d\n", part1);
         printf("Part 2: %d\n", max_distance(counts));
     }

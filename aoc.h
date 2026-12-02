@@ -35,6 +35,18 @@
     } while (0)
 
 
+/* DEBUG_LOG(...) - printf-style message to stderr, only when compiled with "DEBUG" */
+#ifdef DEBUG
+#define DEBUG_LOG(...)                                                 \
+    do {                                                               \
+        fprintf(stderr, "[%s:%d @%s] ", __FILE__, __LINE__, __func__); \
+        fprintf(stderr, __VA_ARGS__);                                  \
+    } while (0)
+#else
+#define DEBUG_LOG(...)
+#endif
+
+
 /*
  * ASSERT(cond, ...) - report a failed condition and dies with an optional formatted message.
  */

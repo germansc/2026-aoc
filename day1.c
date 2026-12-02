@@ -84,14 +84,13 @@ int main(void)
 
     /* Part 1 */
     top = &glist.items[glist.length - 1];
-    fprintf(stderr,
-            "contraptions: %d (%d) | gizmos: %d (%d) | apparatuses: %d (%d)\n",
-            top->id,
-            top->count,
-            (top - 1)->id,
-            (top - 1)->count,
-            (top - 2)->id,
-            (top - 2)->count);
+    DEBUG_LOG("contraptions: %d (%d) | gizmos: %d (%d) | apparatuses: %d (%d)\n",
+              top->id,
+              top->count,
+              (top - 1)->id,
+              (top - 1)->count,
+              (top - 2)->id,
+              (top - 2)->count);
 
     part1 = (top->id) * (top - 1)->id * (top - 2)->id;
 
@@ -99,14 +98,13 @@ int main(void)
 
     /* Part 2 */
     bot = &glist.items[0];
-    fprintf(stderr,
-            "thingamabobs: %d (%d) | thingamajigs: %d (%d) | screws: %d (%d)\n",
-            bot->id,
-            bot->count,
-            (bot + 1)->id,
-            (bot + 1)->count,
-            (bot + 2)->id,
-            (bot + 2)->count);
+    DEBUG_LOG("thingamabobs: %d (%d) | thingamajigs: %d (%d) | screws: %d (%d)\n",
+              bot->id,
+              bot->count,
+              (bot + 1)->id,
+              (bot + 1)->count,
+              (bot + 2)->id,
+              (bot + 2)->count);
 
     part2 = (bot->id) * (bot + 1)->id * (bot + 2)->id;
 

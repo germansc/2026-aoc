@@ -10,6 +10,7 @@ SIZE := size
 
 CFLAGS += -O2 -std=gnu99 -g -Wall -Wextra -Wformat=2 -Wno-format-zero-length -Wformat-signedness
 CFLAGS += -fsanitize=address,undefined
+CFLAGS += $(EXTRA_FLAGS)
 
 # Every dayXX.c in the repo root becomes a build/dayXX executable.
 DAYS := $(patsubst %.c,%,$(wildcard day*.c))
