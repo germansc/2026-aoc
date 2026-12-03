@@ -11,6 +11,7 @@ Checks: >
   -readability-else-after-return,
   -readability-braces-around-statements,
   -readability-identifier-length,
+  -readability-isolate-declaration,
   -clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling
 WarningsAsErrors: ''
 HeaderFilterRegex: '.*'
