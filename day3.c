@@ -11,21 +11,18 @@
 #include <sys/types.h>
 
 
+/* A flat map with one newline padding byte between rows. */
 struct grid {
     char *data;
     ssize_t width, height, stride;
 };
-
-static inline int grid_in(const struct grid *g, ptrdiff_t x, ptrdiff_t y)
-{
-    return x >= 0 && x < g->width && y >= 0 && y < g->height;
-}
 
 static inline char *grid_at(const struct grid *g, ptrdiff_t x, ptrdiff_t y)
 {
     return &g->data[(y * g->stride) + x];
 }
 
+/* Read all of stdin into a flat grid; the buffer includes the newline chars. */
 static struct grid grid_read(FILE *f)
 {
     size_t len = 0;
@@ -67,7 +64,9 @@ static struct grid grid_read(FILE *f)
 }
 
 
-__attribute__((unused)) static void grid_print(struct grid *grid)
+/* Print the map dimensions and contents. */
+__attribute__((unused)) // used for debug
+static void grid_print(struct grid *grid)
 {
     if (grid->data != NULL) {
         printf("GRID: (%zdx%zd)\n", grid->width, grid->height);
@@ -75,59 +74,50 @@ __attribute__((unused)) static void grid_print(struct grid *grid)
     }
 }
 
-/* Checks if the given grid @g contains a tree square from top-left corner (@x,@y)
- * with sides of size @offset */
-static int check_square(struct grid *g, ssize_t x, ssize_t y, ssize_t offset)
+
+/* Count tree-squares considering the one at (x,y) the top-left (top-most for rotated ones) corner. */
+static void count_squares(const struct grid *g, ssize_t x, ssize_t y, int *aligned, int *rotated)
 {
-    if (!grid_in(g, x + offset, y + offset))
-        return 0;
-
-    char b = *grid_at(g, x + offset, y);
-    char c = *grid_at(g, x, y + offset);
-    char d = *grid_at(g, x + offset, y + offset);
-
-    return b == c && c == d;
-}
-
-
-/* Finds all rotated tree-squares considering the (x,y) pair as the top-most corner. */
-static int check_rotated_squares(const struct grid *g, ssize_t x, ssize_t y)
-{
-    int count = 0;
     ssize_t max_ox = MIN(g->width - x, g->height - y) - 1;
     ssize_t ox, oy;
+
+    *aligned = 0;
+    *rotated = 0;
 
     for (ox = 1; ox <= max_ox; ox++) {
         ssize_t max_oy = MIN(x, g->height - 1 - y - ox);
 
-        for (oy = 1; oy <= max_oy; oy++) {
+        /* Squares with oy = 0 are grid-aligned for part 1. */
+        for (oy = 0; oy <= max_oy; oy++) {
             int b = *grid_at(g, x + ox, y + oy) == '#';
             int c = *grid_at(g, x + (ox - oy), y + (ox + oy)) == '#';
             int d = *grid_at(g, x - oy, y + ox) == '#';
 
             if (b && c && d) {
-                DEBUG_LOG("rotated square corner=(%zd,%zd) ox=%zd oy=%zd\n", x, y, ox, oy);
-                count++;
+                DEBUG_LOG("square corner=(%zd,%zd) ox=%zd oy=%zd\n", x, y, ox, oy);
+
+                if (oy == 0)
+                    (*aligned)++;
+                else
+                    (*rotated)++;
             }
         }
     }
-
-    return count;
 }
 
 
-/* Results structure */
+/* Squares found in each orientation. */
 struct counts {
     int aligned;
     int rotated;
 };
 
 
+/* Scan every tree and sum the squares it anchors. */
 static struct counts solve(struct grid *g)
 {
-    int aligned = 0;
-    int rotated = 0;
-    ssize_t x, y, offset;
+    ssize_t x, y;
+    struct counts total = {0};
 
     for (y = 0; y < g->height; y++) {
         for (x = 0; x < g->width; x++) {
@@ -135,27 +125,23 @@ static struct counts solve(struct grid *g)
                 continue;
             }
 
-            rotated += check_rotated_squares(g, x, y);
+            int aligned = 0;
+            int rotated = 0;
 
-            for (offset = 1; offset < (g->width - x); offset++) {
-                if (*grid_at(g, x + offset, y) != '#') {
-                    continue;
-                }
+            count_squares(g, x, y, &aligned, &rotated);
 
-                aligned += check_square(g, x, y, offset);
-            }
+            total.aligned += aligned;
+            total.rotated += rotated;
         }
     }
 
-    return (struct counts){aligned, rotated};
+    return total;
 }
 
 
 int main(void)
 {
     struct grid grid = grid_read(stdin);
-
-    grid_print(&grid);
 
     struct counts counts = solve(&grid);
 
