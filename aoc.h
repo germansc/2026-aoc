@@ -70,6 +70,32 @@
         exit(EXIT_FAILURE);                                            \
     } while (0)
 
+/* Dynamic arrays */
+
+#define DA_INIT_CAP 256
+
+#define da_t(Type)       \
+    struct {             \
+        Type *items;     \
+        size_t count;    \
+        size_t capacity; \
+    }
+
+#define da_append(da, ...)                                                                     \
+    do {                                                                                       \
+        if ((da)->count >= (da)->capacity) {                                                   \
+            (da)->capacity = (da)->capacity == 0 ? DA_INIT_CAP : (da)->capacity * 2;           \
+            (da)->items = realloc((void *)(da)->items, (da)->capacity * sizeof(*(da)->items)); \
+            ASSERT((da)->items != NULL, "out of memory");                                      \
+        }                                                                                      \
+        (da)->items[(da)->count++] = (__VA_ARGS__);                                            \
+    } while (0)
+
+#define da_free(da) free((void *)(da).items)
+
+#define da_foreach(Type, it, da) for (Type *it = (da)->items; it < (da)->items + (da)->count; ++it)
+
+
 /* Greatest common divisor (non-negative). */
 static inline long long gcd(long long a, long long b)
 {
